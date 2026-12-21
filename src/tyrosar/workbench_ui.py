@@ -51,7 +51,7 @@ def settings_snapshot():
 
 def apply_styles():
     nav_masks = ''
-    for i, name in enumerate(['grid','folder','molecule','roadmap','database','clock','database'], 1):
+    for i, name in enumerate(['grid','folder','molecule','roadmap','database','clock','database','molecule'], 1):
         encoded = base64.b64encode(icon(name, 19).encode()).decode()
         nav_masks += f'[data-testid="stSidebar"] [data-testid="stRadioGroup"]>div:nth-child({i}) label::before{{mask-image:url(data:image/svg+xml;base64,{encoded});-webkit-mask-image:url(data:image/svg+xml;base64,{encoded});}}'
     st.html('<style>' + stylesheet() + nav_masks + '''
@@ -130,7 +130,7 @@ def render_sidebar(root):
         except ProjectError as error:
             st.error(str(error))
         st.divider()
-        st.caption('نسخهٔ پژوهشی ۰٫۶٫۰ · اجرای محلی')
+        st.caption('نسخهٔ پژوهشی ۰٫۷٫۰ · اجرای محلی')
     return view
 
 
@@ -287,6 +287,9 @@ def render_page(root, view):
             _show_home(root)
         elif view == 'projects':
             _show_projects(root)
+        elif view == 'models':
+            from .model_ui import show_models
+            show_models(active_project(), root)
         elif view == 'bank':
             from .bank_ui import show_bank
             show_bank(active_project(), root)

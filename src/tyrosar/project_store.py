@@ -66,7 +66,7 @@ class ProjectStore:
         data = dict(schema_version=1, project_id=identifier, name=name,
                     description=str(description), primary_species=str(species),
                     created_utc=stamp, updated_utc=stamp, revision=0,
-                    app_version_created='0.6.0', assets=[], runs=[],
+                    app_version_created='0.7.0', assets=[], runs=[],
                     view_settings={}, notes='', active_output='',
                     events=[dict(type='project_created', utc=stamp)])
         project._write(data)
@@ -224,7 +224,7 @@ class ProjectStore:
         directory = 'runs/' + identifier
         self.relative_path(directory).mkdir()
         run = dict(run_id=identifier, kind=str(kind), status='running', started_utc=utc_now(),
-                   finished_utc=None, directory=directory, app_version='0.6.0',
+                   finished_utc=None, directory=directory, app_version='0.7.0',
                    input_assets=[dict(asset_id=r['asset_id'], sha256=r['sha256']) for r in selected],
                    parameters=parameters or {}, outputs=[], error='')
         self._update(lambda d: d['runs'].append(run), 'run_started')
