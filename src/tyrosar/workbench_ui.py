@@ -130,7 +130,7 @@ def render_sidebar(root):
         except ProjectError as error:
             st.error(str(error))
         st.divider()
-        st.caption('نسخهٔ پژوهشی ۰٫۹٫۰ · اجرای محلی')
+        st.caption('نسخهٔ پژوهشی ۰٫۱۰٫۰ · اجرای محلی')
     return view
 
 
@@ -287,6 +287,9 @@ def render_page(root, view):
             _show_home(root)
         elif view == 'projects':
             _show_projects(root)
+        elif view == 'evaluation':
+            from .evaluation_ui import show_evaluation
+            show_evaluation(root)
         elif view == 'reference':
             from .reference_ui import show_reference
             show_reference(root)

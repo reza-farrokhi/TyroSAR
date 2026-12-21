@@ -161,6 +161,10 @@ def prepare_records(assays: pd.DataFrame, provenance: pd.DataFrame | None = None
             conflicts.extend(group.assign(conflict_range=float(group.pIC50_calculated.max()-group.pIC50_calculated.min())).to_dict("records"))
             continue
         ordered = group.sort_values(["Source", "assay_row_id"]) if "Source" in group else group.sort_values("assay_row_id")
+        # User imports retain the first identical measurement in file order.
+        # Keep the frozen reference pipeline untouched.
+        if provenance is None and "input_record" in group and "input_sha256" in group:
+            ordered = group.sort_values("input_record")
         observation = ordered.iloc[0].to_dict()
         observation["pIC50"] = float(observation["pIC50_calculated"])
         observation["n_raw_records"] = len(group)

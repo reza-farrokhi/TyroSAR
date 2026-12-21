@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 VIEWS = {'overview': 'فضای کار', 'projects': 'پروژه‌ها', 'explorer': 'کاوش ساختار–فعالیت',
-         'roadmap': 'رودمپ پژوهش', 'assets': 'فایل‌ها و منابع', 'runs': 'تاریخچهٔ اجرا', 'bank': 'بانک داده', 'models': 'بانک مدل و امتیازدهی', 'evidence':'داکینگ و دینامیک', 'reference':'مطالعهٔ مرجع مقالهٔ دوم'}
+         'roadmap': 'رودمپ پژوهش', 'assets': 'فایل‌ها و منابع', 'runs': 'تاریخچهٔ اجرا', 'bank': 'بانک داده', 'models': 'بانک مدل و امتیازدهی', 'evidence':'داکینگ و دینامیک', 'reference':'مطالعهٔ مرجع مقالهٔ دوم', 'evaluation':'ارزیابی علمی'}
 ROADMAP = [
  (1, 'دامنه و سؤال پژوهش', 'مشخصات ثبت شده', 'مرز قابلیت‌ها و سؤال علمی نسخهٔ اول مشخص شده است.', 'done'),
  (2, 'ممیزی داده و مدل', 'ممیزی ثبت شده', 'منشأ، نسخه و وضعیت دسترسی دارایی‌ها مشخص شده‌اند.', 'done'),
@@ -16,8 +16,8 @@ ROADMAP = [
  (5, 'بانک داده و کنترل کیفیت', 'قابل استفاده', 'ورود CSV، تبدیل واحد، بررسی ردیف‌ها و مقایسهٔ منابع.', 'done'),
  (6, 'بانک مدل و آموزش', 'قابل استفاده', 'رگرسیون، امتیازدهی و ارزیابی داخلی.', 'done'),
  (7, 'نتایج داکینگ و MD', 'قابل استفاده', 'ورود دادهٔ عددی، کنترل سازگاری و بازتولید شکل‌ها.', 'done'),
- (8, 'مطالعهٔ مرجع مقالهٔ دوم', 'در انتظار MD نهایی', 'کنترل مدل‌ها، کاندیدها و داکینگ اکتشافی.', 'current'),
- (9, 'ارزیابی علمی و کاربردی', 'اجرا نشده', 'اندازه‌گیری فایده و محدودیت نرم‌افزار طبق پروتکل.', 'planned'),
+ (8, 'مطالعهٔ مرجع مقالهٔ دوم', 'در انتظار MD نهایی', 'کنترل مدل‌ها، کاندیدها و داکینگ اکتشافی.', 'planned'),
+ (9, 'ارزیابی علمی و کاربردی', 'ارزیابی داخلی', 'آزمون خارجی و مشارکت کاربران هنوز انجام نشده است.', 'current'),
  (10, 'انتشار و آزمون Windows', 'اجرا نشده', 'اجرای مستقل روی Windows واقعی و محیط تمیز.', 'planned'),
  (11, 'نهایی‌کردن مقاله', 'برنامه‌ریزی شده', 'تطبیق ادعاها، شکل‌ها و فایل‌های همراه با نتیجهٔ واقعی.', 'planned'),
  (12, 'مدارک و سابمیت', 'برنامه‌ریزی شده', 'تأیید نویسندگان و ارسال نسخهٔ نهایی.', 'planned'),
@@ -88,13 +88,13 @@ def home_markup(project_data, summary, molecule_svg, *, reference=False):
                (len(runs), 'اجرای ثبت‌شده', 'ورودی و خروجی قابل پیگیری', 'clock')]
     cards = ''.join(f'<div class="ws-metric"><div class="ws-metric-top"><span class="ws-metric-label">{label}</span>{icon(ic,19)}</div><span class="ws-metric-number">{fa(format(value,",") if isinstance(value,int) else value)}</span><span class="ws-metric-note">{note}</span></div>' for value,label,note,ic in metrics)
     rows = ''.join(f'<div class="ws-file-row"><div class="ws-file-icon">{icon("file",18)}</div><div class="ws-file-text"><div class="ws-file-name">{escape(a["name"])}</div><div class="ws-file-sub">{KIND_LABELS.get(a["kind"],"فایل")} · <span class="latin">SHA256 {escape(a["sha256"][:10])}</span></div></div><span class="ws-file-state">ثبت شده</span></div>' for a in assets[:4]) or '<div class="ws-empty">برای شروع، یک پروژه بساز یا پروژهٔ نمونه را باز کن.</div>'
-    steps = ''.join(f'<div class="ws-step {"current" if number==8 else "future" if number==9 else ""}"><div class="ws-step-number">{icon("check",12) if number<8 else fa(number)}</div><div><div class="ws-step-title">{escape(label)}</div><div class="ws-step-desc">{escape(status)}</div></div><span class="ws-step-state">{"اکنون" if number==8 else ""}</span></div>' for number,label,status,_,_ in ROADMAP[:7])
+    steps = ''.join(f'<div class="ws-step {"current" if number==9 else "future" if number==10 else ""}"><div class="ws-step-number">{icon("check",12) if number<8 else fa(number)}</div><div><div class="ws-step-title">{escape(label)}</div><div class="ws-step-desc">{escape(status)}</div></div><span class="ws-step-state">{"اکنون" if number==9 else ""}</span></div>' for number,label,status,_,_ in ROADMAP[:9])
     source_label = 'منبع مرجع همراه برنامه' if reference else 'دادهٔ اجرای فعال پروژه' if summary else 'پروژهٔ آمادهٔ شروع'
     return f'''<div class="ws-page"><div class="ws-topline"><div class="ws-breadcrumb">فضای پژوهش <span style="padding:0 9px">/</span> نمای کلی</div><span class="ws-tag"><span class="ws-dot"></span> روی کامپیوتر شما</span></div>
 <section class="ws-hero"><div><div class="ws-kicker">فضای کار پژوهشی</div><h1>{escape(title)}</h1><p>{escape(subtitle)}</p><div class="ws-tags"><span class="ws-tag good"><span class="latin">{escape(data.get('primary_species','Agaricus bisporus'))}</span></span><span class="ws-tag">{source_label}</span></div><div class="ws-actions">{navigation_link('explorer','ورود به کاوشگر',True)}{navigation_link('bank','بانک داده')}{navigation_link('projects','مدیریت پروژه')}</div></div><div class="ws-mol">{molecule_svg}<div class="ws-mol-label">ساختار نمونهٔ کوجیک‌اسید</div></div></section>
 <div class="ws-metrics">{cards}</div><div class="ws-columns"><section class="ws-card"><div class="ws-card-head"><h2>فایل‌های پروژه</h2><a class="ws-link" href="?workspace=assets" data-view="assets">مشاهدهٔ همه ←</a></div><div class="ws-card-body">{rows}</div></section><section class="ws-card"><div class="ws-card-head"><h2>مسیر پژوهش</h2><a class="ws-link" href="?workspace=roadmap" data-view="roadmap">۱۲ گام ←</a></div><div class="ws-track">{steps}</div></section></div>
 <div class="ws-section-title"><h2>ادامهٔ کار با شواهد موجود</h2><span class="ws-tiny ws-muted">قابلیت‌های نسخهٔ قبلی در دسترس‌اند</span></div><div class="ws-mini-cards"><a class="ws-mini" href="?workspace=explorer" data-view="explorer"><div class="ws-mini-title">{icon('molecule',21)}{icon('arrow',15)}</div><h3>کاوش ساختار–فعالیت</h3><p>جست‌وجوی مولکول، مقایسهٔ جفت‌ها و بررسی شواهد.</p></a><a class="ws-mini" href="?workspace=runs" data-view="runs"><div class="ws-mini-title">{icon('clock',21)}{icon('arrow',15)}</div><h3>تاریخچهٔ قابل پیگیری</h3><p>هر اجرا کنار ورودی، تنظیمات و خروجی خودش باقی می‌ماند.</p></a><a class="ws-mini" href="?workspace=roadmap" data-view="roadmap"><div class="ws-mini-title">{icon('roadmap',21)}{icon('arrow',15)}</div><h3>گام بعدی روشن</h3><p>بخش‌های آماده، برنامه‌ریزی‌شده و در انتظار داده را ببین.</p></a></div>
-<div class="ws-note">{icon('shield',20)}<div>مقایسه‌ها به گونه، نوع سنجش و زمینهٔ آزمون وابسته‌اند. شواهد همسایه، فعالیت آزمایشگاهی مولکول تازه محسوب نمی‌شوند.</div></div><div class="ws-foot"><span>داده و محاسبه در فضای محلی شما</span><span class="latin">TyroSAR · Research 0.9.0</span></div></div>'''
+<div class="ws-note">{icon('shield',20)}<div>مقایسه‌ها به گونه، نوع سنجش و زمینهٔ آزمون وابسته‌اند. شواهد همسایه، فعالیت آزمایشگاهی مولکول تازه محسوب نمی‌شوند.</div></div><div class="ws-foot"><span>داده و محاسبه در فضای محلی شما</span><span class="latin">TyroSAR · Research 0.10.0</span></div></div>'''
 
 
 def roadmap_markup():

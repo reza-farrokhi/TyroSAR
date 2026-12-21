@@ -1,4 +1,4 @@
-# محیط پژوهش محلی TyroSAR ۰٫۹٫۰
+# محیط پژوهش محلی TyroSAR ۰٫۱۰٫۰
 
 [شروع سریع](START_HERE_FA.md) · [ستون‌های ورودی و سیاست کنترل کیفیت](docs/Stage5_FA.md)
 
@@ -22,3 +22,5 @@ python -m streamlit run app.py
 [داکینگ، دینامیک و دریافت کد رسم](docs/Stage7_FA.md) · [راهنمای مدل‌ها](docs/Stage6_FA.md)
 
 [مطالعهٔ مرجع مقالهٔ دوم و بازتولید](docs/Stage8_FA.md)
+
+[ارزیابی علمی و آزمون کاربردپذیری](docs/Stage9_FA.md)

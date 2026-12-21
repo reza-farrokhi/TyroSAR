@@ -33,8 +33,14 @@ def show_evidence(project,root):
         uploads=st.file_uploader("افزودن سری‌های CSV",type=["csv"],accept_multiple_files=True)
         for i,file in enumerate(uploads):
             try:
-                parse(file.getvalue())
-                files[f"{i+1} · {file.name}"]=file.getvalue()
+                raw=file.getvalue()
+                if raw.decode("utf-8-sig").splitlines()[:1]==["time_ps,rmsd_nm,replica_id,metric,reference,atom_selection,data_status"]:
+                    from .study import convert_profile
+                    from io import BytesIO
+                    raw=convert_profile(BytesIO(raw)).to_csv(index=False).encode()
+                    st.caption("نمونهٔ آموزشی از پیکوثانیه به نانوثانیه و از نانومتر به آنگستروم تبدیل شد.")
+                parse(raw)
+                files[f"{i+1} · {file.name}"]=raw
             except (ValueError,csv.Error) as err:
                 st.error(f"{file.name} · {err}")
         if not files:
