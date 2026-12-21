@@ -130,7 +130,7 @@ def render_sidebar(root):
         except ProjectError as error:
             st.error(str(error))
         st.divider()
-        st.caption('نسخهٔ پژوهشی ۰٫۷٫۰ · اجرای محلی')
+        st.caption('نسخهٔ پژوهشی ۰٫۸٫۰ · اجرای محلی')
     return view
 
 
@@ -287,6 +287,9 @@ def render_page(root, view):
             _show_home(root)
         elif view == 'projects':
             _show_projects(root)
+        elif view == 'evidence':
+            from .evidence_ui import show_evidence
+            show_evidence(active_project(), root)
         elif view == 'models':
             from .model_ui import show_models
             show_models(active_project(), root)

@@ -1,4 +1,4 @@
-# TyroSAR Local Workbench 0.7.0
+# TyroSAR Local Workbench 0.8.0
 
 A local Persian-language workbench for assay-resolved structure–activity exploration. The data bank accepts CSV files, preserves original measurements, standardizes units, flags conflicts and duplicates, and compares source and structural overlap across datasets. Nine existing explorer tabs remain available.
 
@@ -18,3 +18,5 @@ Run `python -m pytest -q`. The reference test depends on the full research bundl
 
 Author-owned code is covered by LICENSE. See THIRD_PARTY_NOTICES.md and src/tyrosar/ui_assets/NOTO_FONT_LICENSE.txt for upstream rights. Reference data in the research bundle have separate attribution in data/raw/SOURCE_ATTRIBUTION.md.
 
+
+[داکینگ، دینامیک و دریافت کد رسم](docs/Stage7_FA.md) · [راهنمای مدل‌ها](docs/Stage6_FA.md)

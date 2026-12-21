@@ -1,0 +1,2 @@
+series,status,source,target,method,forcefield,reference,atoms,window,protocol,metric,axis,unit,x,value
+Published kojic acid,published summary,https://pmc.ncbi.nlm.nih.gov/articles/PMC7753086/ docking section,A. bisporus 2Y9X,AutoDock Vina 1.1.2,NA,unknown,ligand,NA,Published score only. No raw poses imported.,Docking,system,kcal/mol,Kojic acid,-5.7

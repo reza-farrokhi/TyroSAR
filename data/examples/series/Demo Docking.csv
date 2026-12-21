@@ -1,0 +1,3 @@
+series,status,source,target,method,forcefield,reference,atoms,window,protocol,metric,axis,unit,x,value
+Demo Docking,synthetic,Teaching example,Toy protein,Demo method,Example FF,Frame 0,CA,0-2 ns,Demo replica 1; fit CA; example only,Docking,system,kcal/mol,Demo-A,-6
+Demo Docking,synthetic,Teaching example,Toy protein,Demo method,Example FF,Frame 0,CA,0-2 ns,Demo replica 1; fit CA; example only,Docking,system,kcal/mol,Demo-B,-5

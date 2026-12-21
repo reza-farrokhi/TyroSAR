@@ -1,0 +1,4 @@
+series,status,source,target,method,forcefield,reference,atoms,window,protocol,metric,axis,unit,x,value
+Demo RMSD,synthetic,Teaching example,Toy protein,Demo method,Example FF,Frame 0,CA,0-2 ns,Demo replica 1; fit CA; example only,RMSD,time (ns),nm,0,0
+Demo RMSD,synthetic,Teaching example,Toy protein,Demo method,Example FF,Frame 0,CA,0-2 ns,Demo replica 1; fit CA; example only,RMSD,time (ns),nm,1,0.13
+Demo RMSD,synthetic,Teaching example,Toy protein,Demo method,Example FF,Frame 0,CA,0-2 ns,Demo replica 1; fit CA; example only,RMSD,time (ns),nm,2,0.11
