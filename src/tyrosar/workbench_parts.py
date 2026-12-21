@@ -17,8 +17,8 @@ ROADMAP = [
  (6, 'بانک مدل و آموزش', 'قابل استفاده', 'رگرسیون، امتیازدهی و ارزیابی داخلی.', 'done'),
  (7, 'نتایج داکینگ و MD', 'قابل استفاده', 'ورود دادهٔ عددی، کنترل سازگاری و بازتولید شکل‌ها.', 'done'),
  (8, 'مطالعهٔ مرجع مقالهٔ دوم', 'در انتظار MD نهایی', 'کنترل مدل‌ها، کاندیدها و داکینگ اکتشافی.', 'planned'),
- (9, 'ارزیابی علمی و کاربردی', 'ارزیابی داخلی', 'آزمون خارجی و مشارکت کاربران هنوز انجام نشده است.', 'current'),
- (10, 'انتشار و آزمون Windows', 'اجرا نشده', 'اجرای مستقل روی Windows واقعی و محیط تمیز.', 'planned'),
+ (9, 'ارزیابی علمی و کاربردی', 'ارزیابی داخلی', 'آزمون خارجی و مشارکت کاربران هنوز انجام نشده است.', 'planned'),
+ (10, 'انتشار و آزمون Windows', 'بستهٔ آزمایشی', 'آزمون بومی ویندوز و بازتولید مستقل باقی است.', 'current'),
  (11, 'نهایی‌کردن مقاله', 'برنامه‌ریزی شده', 'تطبیق ادعاها، شکل‌ها و فایل‌های همراه با نتیجهٔ واقعی.', 'planned'),
  (12, 'مدارک و سابمیت', 'برنامه‌ریزی شده', 'تأیید نویسندگان و ارسال نسخهٔ نهایی.', 'planned'),
 ]
@@ -88,7 +88,7 @@ def home_markup(project_data, summary, molecule_svg, *, reference=False):
                (len(runs), 'اجرای ثبت‌شده', 'ورودی و خروجی قابل پیگیری', 'clock')]
     cards = ''.join(f'<div class="ws-metric"><div class="ws-metric-top"><span class="ws-metric-label">{label}</span>{icon(ic,19)}</div><span class="ws-metric-number">{fa(format(value,",") if isinstance(value,int) else value)}</span><span class="ws-metric-note">{note}</span></div>' for value,label,note,ic in metrics)
     rows = ''.join(f'<div class="ws-file-row"><div class="ws-file-icon">{icon("file",18)}</div><div class="ws-file-text"><div class="ws-file-name">{escape(a["name"])}</div><div class="ws-file-sub">{KIND_LABELS.get(a["kind"],"فایل")} · <span class="latin">SHA256 {escape(a["sha256"][:10])}</span></div></div><span class="ws-file-state">ثبت شده</span></div>' for a in assets[:4]) or '<div class="ws-empty">برای شروع، یک پروژه بساز یا پروژهٔ نمونه را باز کن.</div>'
-    steps = ''.join(f'<div class="ws-step {"current" if number==9 else "future" if number==10 else ""}"><div class="ws-step-number">{icon("check",12) if number<8 else fa(number)}</div><div><div class="ws-step-title">{escape(label)}</div><div class="ws-step-desc">{escape(status)}</div></div><span class="ws-step-state">{"اکنون" if number==9 else ""}</span></div>' for number,label,status,_,_ in ROADMAP[:9])
+    steps = ''.join(f'<div class="ws-step {"current" if number==10 else "future" if number==11 else ""}"><div class="ws-step-number">{icon("check",12) if number<8 else fa(number)}</div><div><div class="ws-step-title">{escape(label)}</div><div class="ws-step-desc">{escape(status)}</div></div><span class="ws-step-state">{"اکنون" if number==10 else ""}</span></div>' for number,label,status,_,_ in ROADMAP[:10])
     source_label = 'منبع مرجع همراه برنامه' if reference else 'دادهٔ اجرای فعال پروژه' if summary else 'پروژهٔ آمادهٔ شروع'
     return f'''<div class="ws-page"><div class="ws-topline"><div class="ws-breadcrumb">فضای پژوهش <span style="padding:0 9px">/</span> نمای کلی</div><span class="ws-tag"><span class="ws-dot"></span> روی کامپیوتر شما</span></div>
 <section class="ws-hero"><div><div class="ws-kicker">فضای کار پژوهشی</div><h1>{escape(title)}</h1><p>{escape(subtitle)}</p><div class="ws-tags"><span class="ws-tag good"><span class="latin">{escape(data.get('primary_species','Agaricus bisporus'))}</span></span><span class="ws-tag">{source_label}</span></div><div class="ws-actions">{navigation_link('explorer','ورود به کاوشگر',True)}{navigation_link('bank','بانک داده')}{navigation_link('projects','مدیریت پروژه')}</div></div><div class="ws-mol">{molecule_svg}<div class="ws-mol-label">ساختار نمونهٔ کوجیک‌اسید</div></div></section>

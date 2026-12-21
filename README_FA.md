@@ -24,3 +24,5 @@ python -m streamlit run app.py
 [مطالعهٔ مرجع مقالهٔ دوم و بازتولید](docs/Stage8_FA.md)
 
 [ارزیابی علمی و آزمون کاربردپذیری](docs/Stage9_FA.md)
+
+[راهنمای بستهٔ ویندوز و آزمون محلی](docs/Stage10_FA.md)

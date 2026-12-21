@@ -1,0 +1,6 @@
+record_id,SMILES,value,unit,relation,target_species,substrate,assay_context_id,data_status,target_id,assay_format,endpoint
+demo1,CCCO,500,nM,=,Agaricus bisporus,L-DOPA,DEMO01,synthetic,DEMO,single protein format,IC50
+demo2,CCCO,0.5,uM,=,Agaricus bisporus,L-DOPA,DEMO01,synthetic,DEMO,single protein format,IC50
+demo3,CCCN,2.5,uM,=,Agaricus bisporus,L-DOPA,DEMO01,synthetic,DEMO,single protein format,IC50
+demo4,CCCCC,0,nM,=,Agaricus bisporus,L-DOPA,DEMO01,synthetic,DEMO,single protein format,IC50
+demo5,CCCCCC,5,nM,>,Agaricus bisporus,L-DOPA,DEMO01,synthetic,DEMO,single protein format,IC50
