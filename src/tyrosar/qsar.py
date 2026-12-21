@@ -362,7 +362,7 @@ def train_project(project,root,rid,progress=None):
     return run
 
 
-def classifier(out,key,smiles):
+def classifier(out,key,smiles,*,legacy_relative=False):
     from rdkit import Chem
     from scipy.special import expit,logit
     from .chemistry import ALLOWED_ATOMS
@@ -381,7 +381,7 @@ def classifier(out,key,smiles):
     if len(parts)!=1 or {a.GetAtomicNum() for a in parts[0].GetAtoms()}-ALLOWED_ATOMS or s=="[C-]#N.[K+]":
         raise ValueError("ساختار خارج از دامنهٔ مدل است.")
     canonical=Chem.MolToSmiles(parts[0])
-    relative=bool(re.search(r"(?:\||,)r(?:[,:|])",s))
+    relative=legacy_relative or bool(re.search(r"(?:\||,)r(?:[,:|])",s))
     mol=Chem.MolFromSmiles(canonical)
     if relative:
         for a in mol.GetAtoms():
