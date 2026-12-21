@@ -1,0 +1,42 @@
+protocol: retrospective_delta_pic50_benchmark_v1
+status: frozen_before_model_fitting_exploratory_retrospective_assessment
+target_species: Agaricus bisporus
+substrate: L-DOPA
+endpoint: within_assay_delta_pIC50
+claim_scope: activity_change_between_MMP_partners_not_absolute_IC50
+test_publication_fraction: 0.20
+random_seed: 20261125
+development_cv_folds: 4
+purge_all_test_publication_molecules_from_training: true
+augment_reversed_pairs_after_splitting: true
+primary_selection_metric: publication_balanced_MAE
+baseline: zero_activity_change
+models:
+  ridge_10:
+    alpha: 10.0
+    fit_intercept: false
+    solver: lsqr
+  ridge_100:
+    alpha: 100.0
+    fit_intercept: false
+    solver: lsqr
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 5
+    max_depth: 12
+    max_features: 0.33
+    n_jobs: 2
+selection_includes_zero_change_baseline: true
+bootstrap:
+  unit: publication
+  repeats: 5000
+  confidence: 0.95
+chemical_support:
+  minimum_nn_tanimoto_for_each_partner: 0.6
+  interpretation: similarity_support_heuristic_not_calibrated_confidence
+internal_gate_for_limited_predictive_claim:
+  minimum_test_publications: 5
+  minimum_test_pair_observations: 50
+  minimum_relative_macro_MAE_improvement: 0.10
+  upper_95pct_bootstrap_MAE_difference_below_zero: true
+  interpretation: internal_research_decision_rule_not_a_journal_acceptance_standard

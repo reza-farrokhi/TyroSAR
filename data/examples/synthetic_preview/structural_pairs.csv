@@ -1,0 +1,4 @@
+pair_id,structure_id_a,structure_id_b,smiles_a,smiles_b,variable_a,variable_b,transformation,constant_smiles,constant_heavies,variable_heavies_a,variable_heavies_b,environment_r2,tanimoto,alternative_representations,reconstruction_valid,reconstruction_method_a,reconstruction_method_b
+pair_26597cea923985666553,mol_4bd512fa999bc6ee17db,mol_d85965b591680f6ebec2,Fc1ccccc1,COc1ccccc1,[*:1]F,[*:1]OC,[*:1]F>>[*:1]OC,[*:1]c1ccccc1,6,1,2,[*:1]c(cc)cc,0.3157894736842105,1,True,rdkit_molzip,rdkit_molzip
+pair_77cc1fabe0a0787a7685,mol_4bd512fa999bc6ee17db,mol_82b0491cd46906e019a1,Fc1ccccc1,Oc1ccccc1,[*:1]F,[*:1]O,[*:1]F>>[*:1]O,[*:1]c1ccccc1,6,1,1,[*:1]c(cc)cc,0.375,1,True,rdkit_molzip,rdkit_molzip
+pair_bf2e5d965e837c8862b2,mol_d85965b591680f6ebec2,mol_82b0491cd46906e019a1,COc1ccccc1,Oc1ccccc1,[*:1]C,[*:1][H],[*:1]C>>[*:1][H],[*:1]Oc1ccccc1,7,1,0,[*:1]Oc(c)c,0.3157894736842105,1,True,rdkit_molzip,rdkit_molzip

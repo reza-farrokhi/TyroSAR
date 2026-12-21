@@ -1,0 +1,13 @@
+protocol_version: decision-support-0.3.0
+max_query_heavies: 80
+max_variable_heavies: 8
+max_variable_ratio: 0.333333333334
+max_candidates: 250
+max_panel_rows: 100
+effect_threshold: 0.5
+min_publications: 2
+min_source_similarity: 0.6
+min_direction_fraction: 0.75
+# These are descriptive, prespecified interface rules, not calibrated probabilities.
+# Effects are calculated within an assay. Substrate strata are never pooled.
+# Repeated support is based on publications; pairs from one paper are not independent.

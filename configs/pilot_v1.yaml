@@ -1,0 +1,34 @@
+protocol_version: pilot-0.1.0
+primary_species: Agaricus bisporus
+required_assay_format: single protein format
+activity_endpoint: IC50
+exact_values_only: true
+standardization:
+  canonical_isomeric_smiles: true
+  normalize_functional_groups: true
+  uncharge: false
+  canonicalize_tautomers: false
+  remove_known_inorganic_counterions: true
+mmp:
+  num_cuts: 1
+  cut_smarts: cut_all
+  max_variable_heavies: 8
+  max_variable_ratio: 0.333333333334
+  max_rotatable_bonds: 100
+  max_heavies: none
+  smallest_transformation_only: true
+  canonical_pair_representative: largest_constant_then_smallest_total_variable
+  jobs: 1
+fingerprint:
+  radius: 2
+  bits: 2048
+  include_chirality: true
+cliff:
+  primary_delta_pic50: 2.0
+  sensitivity_delta_pic50: [1.0, 1.5, 2.0]
+  sensitivity_tanimoto: [0.7, 0.8, 0.9]
+duplicate_policy: collapse_identical_values_within_structure_target_assay_only
+reconstruction_policy: exact_stereo_source_match_with_rdkit_or_mmpdb_closure_welding
+within_context_conflict_policy: exclude_all_conflicting_values_pending_review
+identity_activity_rounding_decimals: 8
+random_seed: 20261125

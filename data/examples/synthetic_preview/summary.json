@@ -1,0 +1,47 @@
+{
+  "software_version": "0.6.0",
+  "protocol_version": "pilot-0.1.0",
+  "primary_species": "DEMO_SPECIES",
+  "input_rows": 3,
+  "input_filename": "assay_input_template.csv",
+  "target_ids": [
+    "DEMO_TARGET"
+  ],
+  "distinct_input_smiles": 3,
+  "standardized_structures_in_scope": 3,
+  "eligible_observations": 3,
+  "eligible_structures": 3,
+  "structural_pairs": 3,
+  "species": [
+    {
+      "species": "DEMO_SPECIES",
+      "input_rows": 3,
+      "eligible_rows": 3,
+      "eligible_observations": 3,
+      "eligible_structures": 3,
+      "contexts_with_pairs": 1,
+      "pair_observations": 3,
+      "unique_pairs": 3,
+      "cliff_observations": 1,
+      "unique_cliff_pairs": 1,
+      "publications_with_pairs": 0,
+      "publications_with_cliffs": 0
+    }
+  ],
+  "exclusion_counts": {},
+  "species_description_conflict_rows": 0,
+  "collapsed_identical_rows": 0,
+  "fragmentation_error_records": 0,
+  "reconstruction_rejected_representations": 0,
+  "external_rule_test_observations": 0,
+  "external_rule_test_publications": 0,
+  "external_rule_mae": null,
+  "external_zero_change_mae": null,
+  "known_limitations": [
+    "Source assay identifiers and descriptions support provisional within-assay comparability; full original-paper verification is pending.",
+    "Substrates are parsed from source descriptions and not manually confirmed.",
+    "No measured activity is claimed for a new query molecule.",
+    "Pair counts are dependent within publications and chemical series.",
+    "Changing assay filters changes eligibility and does not establish false cliffs."
+  ]
+}

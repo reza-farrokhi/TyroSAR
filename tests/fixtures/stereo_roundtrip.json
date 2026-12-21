@@ -1,0 +1,14 @@
+[
+  {
+    "constant": "[*:1]/C=N/NC(N)=S",
+    "variable": "[*:1]/C=C/C",
+    "expected_smiles": "C/C=C/C=N\\NC(N)=S",
+    "expected_match": true
+  },
+  {
+    "constant": "[*:1]/C(=N/NC(N)=S)c1ccc(C2CCCCC2)cc1",
+    "variable": "[*:1]C(C)C",
+    "expected_smiles": "CC(C)/C(=N\\NC(N)=S)c1ccc(C2CCCCC2)cc1",
+    "expected_match": false
+  }
+]

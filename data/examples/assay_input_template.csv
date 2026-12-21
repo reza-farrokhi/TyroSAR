@@ -1,0 +1,4 @@
+SMILES,IC50_nM,target_id,target_species,assay_context_id,assay_format,Source,assay_row_id,endpoint,assay_description
+Oc1ccccc1,1000,DEMO_TARGET,DEMO_SPECIES,DEMO:ONE_ASSAY,single protein format,synthetic_demo,demo_1,IC50,Synthetic demonstration only - not experimental data
+COc1ccccc1,100,DEMO_TARGET,DEMO_SPECIES,DEMO:ONE_ASSAY,single protein format,synthetic_demo,demo_2,IC50,Synthetic demonstration only - not experimental data
+Fc1ccccc1,10,DEMO_TARGET,DEMO_SPECIES,DEMO:ONE_ASSAY,single protein format,synthetic_demo,demo_3,IC50,Synthetic demonstration only - not experimental data

@@ -1,0 +1,6 @@
+candidate_id,SMILES
+caffeic_acid,O=C(O)/C=C/c1ccc(O)c(O)c1
+dimethoxy_analogue,COc1ccc(/C=C/C(=O)O)cc1OC
+hydroxy_analogue,COc1cc(O)c(/C=C/C(=O)O)cc1O
+ethyl_ester,CCOC(=O)/C=C/c1ccc(O)c(OC)c1
+phenol_analogue,O=C(O)/C=C/c1ccc(O)cc1
