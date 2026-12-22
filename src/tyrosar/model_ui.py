@@ -7,6 +7,47 @@ from .data_bank import verified
 from .records import read_csv
 
 
+def coverage_note(result):
+    """Describe structural support separately from training identity and error."""
+    sim = float(result["max_tanimoto"])
+    limit = float(result["threshold"])
+    if not (0 <= sim <= 1 and 0 <= limit <= 1) or (sim >= limit) != bool(result["supported"]):
+        raise ValueError("اطلاعات پوشش ساختاری ناسازگار است.")
+    inside = sim >= limit
+    status = "در دامنهٔ ساختاری" if inside else "خارج از دامنهٔ ساختاری"
+    if result.get("seen"):
+        identity = "این ساختار استاندارد در آموزش مدل بوده است. این پیش‌بینی آزمون مستقل نیست."
+    elif sim == 1:
+        identity = "اثر انگشت یکسان در مرجع آموزشی وجود دارد. یکسان بودن ساختار را جداگانه بررسی کنید."
+    else:
+        identity = ""
+    if inside:
+        detail = "مدل نمونه‌ای با شباهت کافی در آموزش دارد. خطای پیش‌بینی این مولکول همچنان نامعلوم است."
+    else:
+        detail = "شباهت به داده‌های آموزش کمتر از آستانه است. این امتیاز را فقط برای بررسی اولیه به کار ببرید."
+    return dict(structural_domain="inside" if inside else "outside",
+                similarity_margin=sim-limit, status_fa=status, guidance_fa=detail,
+                overlap_fa=identity, confidence_estimated=False,
+                limitation_fa="شباهت تانیموتو درصد اطمینان نیست. گونه، سوبسترا و شرایط آزمون را با مرجع مدل مقایسه کنید.")
+
+
+def show_coverage(result):
+    note = coverage_note(result)
+    if note["overlap_fa"]:
+        st.warning(note["overlap_fa"])
+    inside = note["structural_domain"] == "inside"
+    with st.container(border=True):
+        st.markdown("**" + note["status_fa"] + "**")
+        st.progress(float(result["max_tanimoto"]))
+        delta = note["similarity_margin"]
+        distance = "برابر با آستانه" if delta == 0 else (
+            f"{abs(delta):.4g} " + ("بالاتر از آستانه" if inside else "پایین‌تر از آستانه"))
+        st.caption(f"مقیاس شباهت از صفر تا یک  ·  آستانه {result['threshold']:.4f}  ·  {distance}")
+        (st.info if inside else st.warning)(note["guidance_fa"])
+        st.caption(note["limitation_fa"])
+    return note
+
+
 def show_models(project,root):
     st.title("بانک مدل و امتیازدهی")
     st.caption("رگرسیون برای تیروزیناز قارچی با L-DOPA و طبقه‌بندی مقالهٔ دوم دو خروجی جدا دارند.")
@@ -68,14 +109,9 @@ def show_models(project,root):
                     b.metric("امتیاز کالیبره",f"{result['score_calibrated']:.4f}")
                 else:
                     a.metric("pIC50",f"{result['pIC50']:.3f}")
-                    if result["seen"]:
-                        st.warning("این ساختار در آموزش حضور داشته است.")
-                c.metric("بیشترین شباهت",f"{result['max_tanimoto']:.3f}")
-                st.caption(f"حد پوشش ساختاری {result['threshold']:.3f} است. شباهت، معیار اطمینان آماری نیست.")
-                if not result["supported"]:
-                    st.warning("ساختار خارج از محدودهٔ پوشش مدل است.")
-                if result["max_tanimoto"]==1 and name in catalog:
-                    st.warning("اثر انگشت یکسان در مرجع آموزشی وجود دارد.")
+                    b.metric("آستانهٔ پوشش", f"{result['threshold']:.4f}")
+                c.metric("بیشترین شباهت تانیموتو", f"{result['max_tanimoto']:.4f}")
+                result["interpretation"] = show_coverage(result)
                 encoded=json.dumps(result,ensure_ascii=False,indent=2).encode()
                 if project:
                     run=project.begin_run("qsar_score",parameters=dict(model=name,origin="Article2" if name in catalog else source,
