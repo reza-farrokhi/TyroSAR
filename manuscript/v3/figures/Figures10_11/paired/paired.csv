@@ -1,0 +1,6 @@
+system,vina_kcal_mol,backbone_rmsd_nm,Rg_nm,ligand_rmsd_nm,mean_min_ligand_Cu_nm,docking_source,MD_source
+Kojic acid,-5.505,0.195,2.076,0.058,0.475,Table 2,Table 3
+RL-05,-6.962,0.150,2.062,0.125,0.164,"Text, Fig. 4",Table 3
+RL-10,-6.876,0.183,2.057,0.133,,"Text, Fig. 4",Table 3
+TY-07,-8.110,0.194,2.080,0.150,,Table 2,Table 3
+FDA-03,-7.830,0.254,2.086,0.208,,Table 2,Table 3

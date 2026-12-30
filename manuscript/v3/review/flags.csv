@@ -1,0 +1,15 @@
+row,paper,source_doi,source_label,action
+159,49,10.1016/j.ejmech.2019.111704,3d,trace_primary_pending_stereo
+175,19,10.1016/j.bmc.2018.05.042,7j,collapse_secondary_pair_after_review
+196,19,10.1016/j.bmc.2018.05.042,kojic,collapse_secondary_pair_after_review
+325,46,10.1016/j.ejmech.2017.09.059,4g,hold_unit_check_no_rescaling
+331,46,10.1016/j.ejmech.2017.09.059,4j,hold_unit_check_no_rescaling
+340,46,10.1016/j.ejmech.2017.09.059,4i,hold_unit_check_no_rescaling
+348,46,10.1016/j.ejmech.2017.09.059,4a,hold_unit_check_no_rescaling
+365,46,10.1016/j.ejmech.2017.09.059,4h,hold_unit_check_no_rescaling
+366,46,10.1016/j.ejmech.2017.09.059,4c,hold_unit_check_no_rescaling
+370,46,10.1016/j.ejmech.2017.09.059,4f,hold_unit_check_no_rescaling
+372,46,10.1016/j.ejmech.2017.09.059,4b,hold_unit_check_no_rescaling
+404,46,10.1016/j.ejmech.2017.09.059,kojic,hold_unit_check_no_rescaling
+413,46,10.1016/j.ejmech.2017.09.059,4d,hold_unit_check_no_rescaling
+414,46,10.1016/j.ejmech.2017.09.059,4e,hold_unit_check_no_rescaling

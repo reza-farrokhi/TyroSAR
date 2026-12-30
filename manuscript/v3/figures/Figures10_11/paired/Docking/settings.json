@@ -1,0 +1,18 @@
+{
+  "series": "Docking - five MD systems",
+  "status": "historical summary",
+  "source": "Farrokhi_Paper2_Pharmaceuticals.docx SHA256 fcf6632af4be460e7637e48ef5025c3eda29afd58f39620421e9fdfd6428f060 Table 2 and text preceding Figure 4",
+  "target": "A. bisporus PPO3 2Y9X A",
+  "method": "AutoDock Vina 1.2.7",
+  "forcefield": "NA",
+  "reference": "Cu midpoint",
+  "atoms": "ligand",
+  "window": "NA",
+  "protocol": "20 A cube, exhaustiveness 16, 9 modes. COM check only. RL-05 and RL-10 from text, other scores from Table 2.",
+  "metric": "Docking",
+  "axis": "system",
+  "unit": "kcal/mol",
+  "sha256": "223bd8fb1eb4c64b3334686a3235a077f4f24d7fe367dc71eeb3aa9d5af2dc62",
+  "python": "3.12.16",
+  "matplotlib": "3.10.8"
+}

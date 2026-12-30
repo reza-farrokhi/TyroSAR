@@ -1,0 +1,18 @@
+{
+  "series": "Legacy MD 1",
+  "status": "historical summary",
+  "source": "Farrokhi_Paper2_Pharmaceuticals.docx SHA256 fcf6632af4be460e7637e48ef5025c3eda29afd58f39620421e9fdfd6428f060 Table 3",
+  "target": "A. bisporus PPO3 2Y9X A",
+  "method": "GROMACS",
+  "forcefield": "ff19SB GAFF2 OPC restrained Cu",
+  "reference": "fit and reference unspecified",
+  "atoms": "backbone",
+  "window": "0-100 ns",
+  "protocol": "Reported mean. No trajectory verification. Missing values excluded. 2 fs, 300 K.",
+  "metric": "Mean RMSD",
+  "axis": "system",
+  "unit": "nm",
+  "sha256": "0ecab960f06ff5f2dd6466085e7ebe8e7e760ad881c52d51c0829b5ebcecb142",
+  "python": "3.12.16",
+  "matplotlib": "3.10.8"
+}

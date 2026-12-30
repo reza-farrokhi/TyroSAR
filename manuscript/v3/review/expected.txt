@@ -1,0 +1,15 @@
+Table 7: model, publication MAE, pooled MAE, RMSE, errors >= 1
+Mean 0.6751 0.7131 0.8779 137
+Ridge 0.7847 0.8396 1.075 172
+SVR 0.7006 0.7053 0.8673 125
+RandomForestRegressor 0.6716 0.7271 0.8962 119
+Shared rows original Auto, RF, Mean, Auto-Mean: 0.659377 0.659377 0.663126 -0.003749
+Shared rows _refit Auto, RF, Mean, Auto-Mean: 0.721568 0.654564 0.648835 0.072733
+Refit fold 1 ['RandomForestRegressor']
+Refit fold 2 ['Ridge']
+Refit fold 3 ['Ridge']
+Refit fold 4 ['RandomForestRegressor']
+Refit fold 5 ['RandomForestRegressor']
+Rows, fit, delta, 95% interval 527 original -0.003525 [-0.057235  0.04821 ]
+Rows, fit, delta, 95% interval 513 original -0.003749 [-0.059351  0.049641]
+Rows, fit, delta, 95% interval 513 _refit 0.072733 [-0.010508  0.17223 ]

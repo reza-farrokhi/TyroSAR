@@ -1,0 +1,1 @@
+Install requirements.txt and run python plot.py. See settings.json for provenance. No trajectory reconstruction or potency inference.
