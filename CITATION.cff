@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the archived version of TyroSAR used in your analysis."
+type: software
+title: "TyroSAR: Local workbench for tyrosinase structure–activity analysis"
+authors:
+  - family-names: Farrokhi
+    given-names: Reza
+    affiliation: "Department of Chemistry, Islamic Azad University, Kerman Branch, Kerman, Iran"
+version: "0.10.0-rc.2"
+license: MIT
+repository-code: "https://github.com/reza-farrokhi/TyroSAR"
+abstract: >
+  TyroSAR is a local Python workbench for curating assay data and evaluating
+  structure–activity models for tyrosinase inhibitors. This release includes
+  the software, tests, example inputs, frozen predictions, analysis scripts
+  and figure code accompanying manuscript revision 3.3. See manuscript/v3_3
+  for reproduction instructions. Raw assay exports, trained research weights
+  and molecular dynamics trajectories are not included. The MIT license
+  applies to the software. See THIRD_PARTY_NOTICES.md for third-party terms.
+keywords:
+  - tyrosinase
+  - QSAR
+  - cheminformatics
+  - model validation
+  - reproducibility
